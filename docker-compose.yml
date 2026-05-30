@@ -1,0 +1,10 @@
+# Run the broker:  docker compose up --build
+# Then point a bunny client at localhost:5672 (guest/guest, vhost "/").
+services:
+  broker:
+    build: .
+    image: rabbit_core:latest
+    container_name: rabbit_core
+    ports:
+      - "5672:5672"
+    restart: unless-stopped
